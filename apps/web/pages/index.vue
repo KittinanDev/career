@@ -332,9 +332,9 @@ const contacts = {
         :class="visibleSections.has('hero-bio') ? 'revealed' : ''"
         style="animation-delay: 0.4s"
       >
-        I am a second-year university student with a strong interest in Full-stack Web Development.
-        I have hands-on experience in both frontend and backend development, including database design and API integration.
-        I enjoy learning new technologies and contributing to real-world projects.
+        I am a third-year university student in the Faculty of Science, majoring in Information Technology at Buriram Rajabhat University.
+        I have a strong interest in Full-stack Web Development with hands-on experience in frontend and backend development,
+        including database design and API integration, and I enjoy learning new technologies through real-world projects.
       </p>
 
       <div
@@ -493,7 +493,8 @@ const contacts = {
               <p class="text-[10px] uppercase tracking-[0.2em] text-slate-500">Get in Touch</p>
               <h2 class="mt-2 font-heading text-2xl font-black text-white sm:text-3xl">Let's work together</h2>
               <p class="mt-3 text-sm leading-relaxed text-slate-400">
-                Second-year university student and aspiring Full-stack Developer.
+                Third-year Information Technology student, Faculty of Science,
+                Buriram Rajabhat University, and an aspiring Full-stack Developer.
                 Ready to contribute to real projects, collaborate with teams,
                 and keep growing in modern web technologies.
               </p>
@@ -677,7 +678,8 @@ const contacts = {
               <div class="cv-main-section mt-5">
                 <h2 class="cv-main-title">Professional Summary</h2>
                 <p class="mt-2 text-xs leading-relaxed text-gray-600">
-                  Third-year Information Technology student with hands-on experience in full-stack web development.
+                  Third-year Information Technology student, Faculty of Science, Buriram Rajabhat University,
+                  with hands-on experience in full-stack web development.
                   Skilled in frontend and backend technologies including React, Nuxt.js, Node.js, and Laravel.
                   Experienced in database design, REST API integration, and deploying projects on cloud platforms.
                   Passionate about clean code architecture, modern UI/UX, and contributing to real-world projects.
