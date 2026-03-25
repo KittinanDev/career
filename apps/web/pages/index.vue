@@ -93,6 +93,7 @@ const skillGroups = [
       { name: 'React.js',   icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
       { name: 'Nuxt.js',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuxtjs/nuxtjs-original.svg' },
       { name: 'Next.js',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+      { name: 'Flutter',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
     ],
   },
   {
@@ -124,8 +125,18 @@ const skillGroups = [
       { name: 'Git',        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
       { name: 'GitHub',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
       { name: 'Docker',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-      { name: 'XAMPP',      icon: '/icon-xampp.svg' },
-      { name: 'Laragon',    icon: '/icon-laragon.svg' },
+      { name: 'XAMPP',      icon: '/icon-xampp-real.jpg' },
+      { name: 'Laragon',    icon: '/icon-laragon-real.jpg' },
+    ],
+  },
+  {
+    label: 'Server / DevOps',
+    items: [
+      { name: 'Linux',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
+      { name: 'VPS',         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/digitalocean/digitalocean-original.svg' },
+      { name: 'Nginx',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg' },
+      { name: 'Docker',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+      { name: 'SSH/Proxy',   icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg' },
     ],
   },
 ]
@@ -135,6 +146,7 @@ const projects = [
     title: 'Event Management Registration System',
     type: 'Full-stack Web App',
     from: '#0369A1', to: '#22D3EE', label: 'EVENT',
+    cover: '/cover-eventhub.png',
     link: 'https://github.com/KittinanDev/Event-Management-Registration-System',
     desc: 'An event registration management system with data management features and a clear registration workflow.',
   },
@@ -142,6 +154,7 @@ const projects = [
     title: 'kiraeve-overlay-pages',
     type: 'Overlay UI Project',
     from: '#7C3AED', to: '#EC4899', label: 'OVERLAY',
+    cover: '/cover-kiraeve.png',
     link: 'https://github.com/KittinanDev/kiraeve-overlay-pages',
     desc: 'A set of overlay web pages for live streaming and real-time display use cases.',
   },
@@ -149,6 +162,7 @@ const projects = [
     title: 'youngdev-workshop',
     type: 'Learning Platform',
     from: '#15803D', to: '#84CC16', label: 'WORKSHOP',
+    cover: '/cover-youngdev.png',
     link: 'https://github.com/KittinanDev/youngdev-workshop',
     desc: 'A workshop project designed for learning and improving junior developer skills.',
   },
@@ -350,7 +364,7 @@ const contacts = {
                 :key="s.name"
                 class="skill-chip group flex cursor-default items-center gap-2 rounded-xl border border-white/[0.08] bg-[#111119] px-3 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#191926] hover:shadow-lg hover:shadow-black/40"
               >
-                <img :src="s.icon" :alt="s.name" class="h-4 w-4 object-contain sm:h-5 sm:w-5" />
+                <img :src="s.icon" :alt="s.name" class="h-4 w-4 object-contain sm:h-5 sm:w-5" style="mix-blend-mode: lighten" />
                 <span class="text-xs text-slate-300 group-hover:text-white">{{ s.name }}</span>
               </div>
             </div>
@@ -386,10 +400,20 @@ const contacts = {
           :style="`animation-delay: ${i * 0.12}s`"
         >
           <div
-            class="relative flex h-40 items-center justify-center overflow-hidden"
-            :style="{ background: `linear-gradient(145deg, ${p.from}, ${p.to})` }"
+            class="relative flex h-44 items-center justify-center overflow-hidden"
+            :style="p.cover ? '' : `background: linear-gradient(145deg, ${p.from}, ${p.to})`"
           >
-            <span class="select-none font-heading text-8xl font-black text-white/[0.15] transition-transform duration-500 group-hover:scale-105">{{ p.label }}</span>
+            <!-- Cover image -->
+            <img
+              v-if="p.cover"
+              :src="p.cover"
+              :alt="p.title"
+              class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Overlay gradient on image -->
+            <div v-if="p.cover" class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <!-- Fallback label (no cover) -->
+            <span v-if="!p.cover" class="select-none font-heading text-8xl font-black text-white/[0.15] transition-transform duration-500 group-hover:scale-105">{{ p.label }}</span>
             <div class="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
             <span class="project-arrow-btn absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-[13px] font-bold text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">↗</span>
           </div>
@@ -592,8 +616,8 @@ const contacts = {
               <div class="cv-sb-section mt-6">
                 <h2 class="cv-sb-title">Education</h2>
                 <div class="mt-3 text-xs text-gray-700">
-                  <p class="font-bold leading-tight text-gray-900">Bachelor of Science in Computer Science</p>
-                  <p class="mt-0.5 text-gray-600">(2nd Year Undergraduate)</p>
+                  <p class="font-bold leading-tight text-gray-900">Bachelor of Science in Information Technology</p>
+                  <p class="mt-0.5 text-gray-600">(3rd Year Undergraduate)</p>
                   <p class="mt-1 text-gray-500">2024 – Present</p>
                 </div>
               </div>
@@ -653,7 +677,7 @@ const contacts = {
               <div class="cv-main-section mt-5">
                 <h2 class="cv-main-title">Professional Summary</h2>
                 <p class="mt-2 text-xs leading-relaxed text-gray-600">
-                  Second-year Computer Science student with hands-on experience in full-stack web development.
+                  Third-year Information Technology student with hands-on experience in full-stack web development.
                   Skilled in frontend and backend technologies including React, Nuxt.js, Node.js, and Laravel.
                   Experienced in database design, REST API integration, and deploying projects on cloud platforms.
                   Passionate about clean code architecture, modern UI/UX, and contributing to real-world projects.
@@ -975,62 +999,87 @@ const contacts = {
 .cv-skill-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #374151; }
 .cv-skill-val { font-size: 0.72rem; color: #4b5563; }
 .cv-exp-item { border-left: 2px solid #d1d5db; padding-left: 0.75rem; }
+</style>
 
-/* ── Print styles ─────────────────────────── */
+<!-- ── Global print styles (NOT scoped — must apply to Teleported elements) ── -->
+<style>
 @media print {
-  /* Hide everything except the CV */
-  body > *:not(#__nuxt) { display: none !important; }
-  #__nuxt > *:not(.cv-print-root) { display: none !important; }
-
-  /* Force background colors to print (critical for sidebar) */
+  /* Force background colors to print */
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-  /* Reset page */
-  @page { margin: 0; size: A4; }
-  html, body { margin: 0; padding: 0; background: white !important; }
+  /* A4 page setup */
+  @page { size: A4 portrait; margin: 0; }
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: white !important;
+  }
 
-  /* Modal overlay — make it static/flat */
+  /* Hide everything */
+  body > * { display: none !important; }
+
+  /* Show only the CV overlay (Teleport renders directly on body) */
+  body > .cv-overlay { display: block !important; }
+
+  /* Overlay: flat, full-page */
   .cv-overlay {
-    display: flex !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    position: static !important;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
     background: none !important;
     padding: 0 !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     backdrop-filter: none !important;
   }
 
-  /* CV sheet — full page */
+  /* Scale CV to fit exactly on A4:
+     zoom: 0.78 shrinks layout size too, so set dimensions = A4 / 0.78
+     so that after zoom the visual result is exactly 210mm × 297mm */
   .cv-sheet {
     box-shadow: none !important;
     border-radius: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: calc(210mm / 0.78) !important;
+    max-width: calc(210mm / 0.78) !important;
+    height: calc(297mm / 0.78) !important;
     margin: 0 !important;
+    overflow: hidden !important;
+    zoom: 0.78;
+    /* flex column so cv-body fills remaining height after header */
+    display: flex !important;
+    flex-direction: column !important;
   }
 
-  /* 2-column body */
+  /* 2-column body stretches to fill whatever space remains in cv-sheet */
   .cv-body {
     display: flex !important;
-    min-height: 100vh !important;
+    flex: 1 !important;
+    min-height: 0 !important;
   }
 
-  /* Sidebar — force gray background */
+  /* Sidebar fills full cv-body height (default flex stretch) */
   .cv-sidebar {
     background-color: #e8e8e8 !important;
     width: 38% !important;
-    padding: 2rem 1.5rem !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    align-self: stretch !important;
   }
 
-  /* Main area */
-  .cv-body > .flex-1 {
+  /* Main content fills full cv-body height */
+  .cv-body > div:last-child {
     background: white !important;
-    padding: 2rem 1.75rem !important;
+    flex: 1 !important;
+    overflow: hidden !important;
+    align-self: stretch !important;
   }
 
-  /* Hide UI elements */
-  .no-print { display: none !important; }
+  /* Hide action bar + any UI elements */
+  .no-print,
+  .cv-overlay .sticky { display: none !important; }
 }
 </style>
 
