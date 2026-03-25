@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- XAMPP-style icon: transparent background, orange X with ring -->
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="46" fill="#F97316" opacity="0.15"/>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#F97316" stroke-width="4"/>
+  <!-- X shape made of two rounded bars -->
+  <rect x="20" y="43" width="60" height="14" rx="7" fill="#F97316" transform="rotate(45 50 50)"/>
+  <rect x="20" y="43" width="60" height="14" rx="7" fill="#F97316" transform="rotate(-45 50 50)"/>
+  <!-- Center circle -->
+  <circle cx="50" cy="50" r="10" fill="#FB923C"/>
+  <circle cx="50" cy="50" r="5" fill="#FFEDD5"/>
+</svg>

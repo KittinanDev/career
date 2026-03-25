@@ -1,0 +1,14 @@
+{
+  "name": "studio-fullstack-suite",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @studio/web",
+    "dev:web": "npm run dev --workspace @studio/web",
+    "dev:api": "npm run start:dev --workspace @studio/api",
+    "build": "npm run build --workspace @studio/web && npm run build --workspace @studio/api"
+  }
+}

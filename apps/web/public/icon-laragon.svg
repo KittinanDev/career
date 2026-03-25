@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Body -->
+  <ellipse cx="50" cy="74" rx="27" ry="20" fill="#00B7E0"/>
+  <!-- Head -->
+  <ellipse cx="50" cy="44" rx="29" ry="26" fill="#00C9F5"/>
+  <!-- Top dome -->
+  <ellipse cx="50" cy="32" rx="23" ry="18" fill="#29D4FF"/>
+  <!-- Left side ear -->
+  <ellipse cx="23" cy="46" rx="9" ry="15" fill="#00B7E0" transform="rotate(-12 23 46)"/>
+  <!-- Right ear -->
+  <ellipse cx="77" cy="46" rx="9" ry="15" fill="#00B7E0" transform="rotate(12 77 46)"/>
+  <!-- Trunk -->
+  <path d="M 37 62 Q 26 70 28 82 Q 30 90 35 87 Q 37 80 40 72" fill="#00A8CC"/>
+  <!-- Trunk tip -->
+  <ellipse cx="33" cy="85" rx="5" ry="4" fill="#0090B0" transform="rotate(-20 33 85)"/>
+  <!-- Left tusk -->
+  <ellipse cx="33" cy="71" rx="4" ry="9" fill="#cce8f0" transform="rotate(-28 33 71)"/>
+  <!-- Face highlight -->
+  <ellipse cx="55" cy="36" rx="14" ry="10" fill="#60DEFF" opacity="0.4"/>
+  <!-- Left eye closed smile -->
+  <path d="M 36 38 Q 40 43 44 38" stroke="#005F80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Right eye closed -->
+  <path d="M 56 38 Q 60 43 64 38" stroke="#005F80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Cheek smile -->
+  <path d="M 44 53 Q 50 57 56 53" stroke="#0090B0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Legs -->
+  <rect x="33" y="86" width="10" height="12" rx="5" fill="#00A8CC"/>
+  <rect x="57" y="86" width="10" height="12" rx="5" fill="#00A8CC"/>
+  <!-- Tail -->
+  <path d="M 77 66 Q 91 59 87 73" stroke="#00B7E0" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

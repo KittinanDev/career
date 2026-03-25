@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #0b0b13;
+    @apply text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.12), transparent 35%),
+      radial-gradient(circle at 88% 12%, rgba(251, 113, 133, 0.10), transparent 32%),
+      radial-gradient(circle at 80% 90%, rgba(52, 211, 153, 0.10), transparent 36%);
+  }
+}
+
+@layer components {
+  .page-wrap {
+    @apply mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-glow backdrop-blur md:p-8;
+  }
+
+  .section-title {
+    @apply font-heading text-3xl font-extrabold tracking-tight text-white md:text-5xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200;
+  }
+
+  .card-modern {
+    @apply rounded-2xl border border-white/10 bg-slate-800/60 p-5 transition hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-slate-800;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-2.5 font-bold text-slate-900 transition hover:scale-[1.02];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-2.5 font-semibold text-white transition hover:border-cyan-300/70 hover:bg-cyan-300/10;
+  }
+}
